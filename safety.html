@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Industrial Safety Vision · tommy02622</title>
+    <meta
+      name="description"
+      content="인하대학교 인공지능공학과 AI 개발 포트폴리오. EcoCache의 RAG 검색·답변 재사용, 건설 현장의 객체 탐지와 넘어짐 분류, 시맨틱 캐시 논문을 소개합니다."
+    />
+    <meta name="theme-color" content="#090a0c" />
+    <meta property="og:title" content="Industrial Safety Vision · tommy02622" />
+    <meta
+      property="og:image"
+      content="https://tommy02622.github.io/ai-project-portfolio/assets/preview.jpg"
+    />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://tommy02622.github.io/ai-project-portfolio/safety.html" />
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#content">본문으로 이동</a>
+    <header>
+      <div class="wrap bar">
+        <a href="./" aria-label="포트폴리오 홈"
+          ><span class="brand"
+            ><svg viewBox="0 0 34 24" aria-hidden="true">
+              <path fill="currentColor" d="M0 24 11 0h7L7 24zm10 0L21 0h7L17 24zm10 0 7-15 4 8-3 7z" /></svg
+            >tommy02622</span
+          ></a
+        >
+        <nav id="nav" aria-label="포트폴리오">
+          <a href="./#projects">Projects</a><a href="./#research">Research</a><a href="./#awards">Awards</a>
+        </nav>
+        <div class="tools">
+          <a
+            href="https://github.com/tommy02622"
+            target="_blank"
+            rel="noopener"
+            aria-label="GitHub 프로필"
+            class="github"
+            ><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.15c-3.21.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.72-1.54-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.58.24 2.75.12 3.04.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .8Z"
+              /></svg></a
+          ><a class="pdf" href="output/pdf/AI_Project_Portfolio_tommy02622.pdf" download
+            >Portfolio PDF
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+          ></a>
+          <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="메뉴">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M2 7h20M2 17h20" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="content" class="wrap">
+      <a class="back" href="./#projects">← &nbsp; 프로젝트 목록</a>
+      <section class="lead">
+        <div>
+          <div class="eyebrow">01 &nbsp; / &nbsp; COMPUTER VISION &nbsp; · &nbsp; 2025</div>
+          <h1>Industrial<br />Safety Vision<em>.</em></h1>
+          <p>
+            건설 현장 사진에서 작업자와 중장비를 찾고, 영상에서는 움직임을 분석해 넘어짐을 분류했습니다.
+          </p>
+          <div class="actions">
+            <a
+              class="btn"
+              href="https://github.com/tommy02622/Smart-Construction-Safety/tree/codex/safety-portfolio"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.15c-3.21.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.72-1.54-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.58.24 2.75.12 3.04.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .8Z"
+                />
+              </svg>
+              GitHub
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a
+              class="link"
+              href="https://github.com/tommy02622/Smart-Construction-Safety/blob/codex/safety-portfolio/docs/retraining_ko.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >평가 보고서
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure>
+          <video
+            src="assets/zone.mp4"
+            poster="assets/zone.webp"
+            preload="none"
+            controls
+            playsinline
+            muted
+            aria-label="굴착기 주변 위험 반경과 작업자 검출 영상"
+          ></video>
+          <figcaption>초기 PC 추론 영상 · 생성형 영상에 위험 반경과 작업자 박스를 표시한 예시</figcaption>
+        </figure>
+      </section>
+      <section class="block">
+        <div>
+          <div class="eyebrow">01 / BUILD</div>
+          <h2>위험 구역을 어떻게 찾을까?</h2>
+          <p>2025 탄소중립 INNOVATION ACADEMY 5기 최우수상 · 팀 프로젝트</p>
+        </div>
+        <div class="bodycopy">
+          <h3>담당한 작업</h3>
+          <p>
+            탐지 시나리오를 설계하고 공개 데이터를 선별해 라벨을 만들었습니다. YOLOv8 학습부터 PC 사진·영상
+            추론, 초기 RKNN 변환까지 맡았습니다.
+          </p>
+          <div class="pipeline">
+            <span>사진 · 영상</span
+            ><svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+            ><span>YOLOv8</span
+            ><svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+            ><span>박스 좌표</span
+            ><svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+            ><span>구역 판정</span>
+          </div>
+          <p>
+            지정 구역에 작업자의 발이 들어왔는지 확인하기 위해 검출 박스 하단의 중앙점을 사용했습니다.
+            화면상의 영역을 기준으로 한 판정이며, 실제 장비와의 거리는 측정하지 않았습니다.
+          </p>
+          <div class="tags">
+            <span>Python</span><span>OpenCV</span><span>YOLOv8</span><span>ONNX</span><span>RKNN</span>
+          </div>
+        </div>
+      </section>
+      <section class="block">
+        <div>
+          <div class="eyebrow">02 / EVALUATION</div>
+          <h2>재학습 전후 비교</h2>
+          <p>
+            초기 모델이 바닥 덮개를 구멍으로 잘못 인식했습니다. 후속 실험에서 개구부, 작업자·보호구,
+            중장비를 세 모델로 나누어 다시 학습했습니다.
+          </p>
+        </div>
+        <div class="bodycopy">
+          <div class="switch" id="detection">
+            <button aria-pressed="true">재현율</button><button aria-pressed="false">정밀도</button>
+          </div>
+          <div aria-live="polite" class="chart" id="detection-result">
+            <div class="stat">
+              <span>작업자</span>
+              <div><i style="width: 31.4%"></i><i style="width: 87.9%"></i></div>
+              <span>31.4% → <b>87.9%</b></span>
+            </div>
+            <div class="stat">
+              <span>지게차</span>
+              <div><i style="width: 19.2%"></i><i style="width: 80.8%"></i></div>
+              <span>19.2% → <b>80.8%</b></span>
+            </div>
+            <div class="stat">
+              <span>개구부</span>
+              <div><i style="width: 23.5%"></i><i style="width: 64.7%"></i></div>
+              <span>23.5% → <b>64.7%</b></span>
+            </div>
+            <div class="stat">
+              <span>굴착기</span>
+              <div><i style="width: 26.1%"></i><i style="width: 65.2%"></i></div>
+              <span>26.1% → <b>65.2%</b></span>
+            </div>
+            <div class="stat">
+              <span>덤프트럭</span>
+              <div><i style="width: 33.3%"></i><i style="width: 66.7%"></i></div>
+              <span>33.3% → <b>66.7%</b></span>
+            </div>
+            <div class="stat">
+              <span>넘어짐</span>
+              <div><i style="width: 19%"></i><i style="width: 83.5%"></i></div>
+              <span>19% → <b>83.5%</b></span>
+            </div>
+          </div>
+          <p class="note">
+            회색은 기존 방식, 주황색은 재학습 결과입니다. 작업자·지게차 200장, 개구부 27장, 굴착기 67장,
+            덤프트럭 34장, 넘어짐 영상 160개를 항목별로 평가했습니다.
+          </p>
+          <h3>개구부 17개 중 4개에서 11개로</h3>
+          <p>
+            추가 사진 27장에서 미탐은 13개에서 6개로 줄었고 오탐은 1개에서 3개로 늘었습니다. AI가 표시한
+            근사 경계를 사용했고 촬영 장소 간 중복 여부는 확인하지 못했습니다.
+          </p>
+          <details>
+            <summary>보호구와 작은 물체 검출 보기</summary>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>소형 대상</th>
+                    <th>기존 검출</th>
+                    <th>재학습 후</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>안전모</td>
+                    <td>38 / 153</td>
+                    <td>72 / 153</td>
+                  </tr>
+                  <tr>
+                    <td>조끼</td>
+                    <td>12 / 141</td>
+                    <td>101 / 141</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">
+              보호구 클래스는 외부 모델과 640 입력 모델을 비교했습니다. 미착용 여부를 확정하는 기능은 별도
+              검증이 필요합니다.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="block">
+        <div>
+          <div class="eyebrow">03 / MOTION</div>
+          <h2>넘어지는 순간의 움직임</h2>
+          <p>
+            한 프레임에서 사람의 가로세로 비율만 보면 단순히 몸을 숙인 동작과 넘어짐을 구별하기 어렵습니다.
+          </p>
+        </div>
+        <div class="bodycopy">
+          <figure class="timeline">
+            <svg
+              role="img"
+              viewBox="0 0 675 240"
+              aria-label="1.04초 0.012, 2.70초 0.833, 5.73초 0.971로 변화한 넘어짐 점수"
+            >
+              <defs>
+                <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+                  <stop stop-color="#ff7033" stop-opacity=".35" />
+                  <stop offset="1" stop-color="#ff7033" stop-opacity=".01" />
+                </linearGradient>
+              </defs>
+              <path d="M15 112H660M245 26V202" stroke="#8d8f93" stroke-dasharray="4 5" />
+              <path d="M15 195H660" stroke="#343437" />
+              <polygon
+                points="15,195 20,192 42,192 66,192 87,192 111,191 133,180 156,90 178,117 200,90 223,64 245,56 269,50 290,53 314,52 336,49 360,47 381,46 405,44 427,42 450,41 472,39 496,37 517,36 539,35 563,35 584,35 608,35 630,34 653,34 654,195"
+                fill="url(#area)"
+              />
+              <polyline
+                points="20,192 42,192 66,192 87,192 111,191 133,180 156,90 178,117 200,90 223,64 245,56 269,50 290,53 314,52 336,49 360,47 381,46 405,44 427,42 450,41 472,39 496,37 517,36 539,35 563,35 584,35 608,35 630,34 653,34"
+                stroke="#ff713b"
+                stroke-width="4"
+                fill="none"
+              />
+              <circle cx="245" cy="57" r="6" fill="#fff" />
+              <g fill="#d9d9de" font-size="19">
+                <text x="15" y="98">기준 0.50</text>
+                <text x="231" y="33" text-anchor="end">2.70초 표시</text>
+                <text x="15" y="225">1초</text>
+                <text x="654" y="225" text-anchor="end">5.73초</text>
+              </g>
+            </svg>
+            <figcaption>단일 예시의 시점별 분류 점수 · 0.50 이상 3회 연속 감지 시 표시</figcaption>
+          </figure>
+          <h3>영상 단위 정확도 42.5% → 86.25%</h3>
+          <p>
+            광학 흐름에서 78개 특징을 추출해 로지스틱 회귀로 분류했습니다. 네 명 중 세 명으로 학습하고
+            나머지 한 명으로 평가하는 과정을 네 번 반복했습니다. 넘어짐 영상 79개 중 66개를 찾았고 일상 동작
+            81개 중 9개를 오인했습니다.
+          </p>
+          <p class="note">
+            위 그래프는 검토용 사례 한 편입니다. 영상 단위 정확도와 실시간 경보 성능은 별도로 평가해야
+            합니다.
+          </p>
+        </div>
+      </section>
+      <section class="block">
+        <div>
+          <div class="eyebrow">04 / EDGE AI</div>
+          <h2>Orion O6 변환 검증</h2>
+          <p>CIX P1용으로 컴파일한 세 모델을 X2 시뮬레이터로 실행해 원래 ONNX 출력과 비교했습니다.</p>
+        </div>
+        <div class="bodycopy">
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>대상</th>
+                  <th>입력 크기</th>
+                  <th>대응 박스</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>작업자·보호구</td>
+                  <td>640 × 640</td>
+                  <td>26 / 26</td>
+                </tr>
+                <tr>
+                  <td>중장비</td>
+                  <td>416 × 416</td>
+                  <td>4 / 6</td>
+                </tr>
+                <tr>
+                  <td>개구부</td>
+                  <td>512 × 512</td>
+                  <td>1 / 1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>검출 박스 33개 중 31개 유지</h3>
+          <p>
+            사진 6장과 공통 영상의 첫 프레임에서 비교했습니다. 중장비 박스 두 개가 변환 후 사라졌습니다. 이
+            수치는 출력 보존 정도를 나타냅니다. 보드 실물의 FPS와 전력은 측정하지 않았습니다.
+          </p>
+          <div class="actions">
+            <a
+              class="link"
+              href="https://github.com/tommy02622/Smart-Construction-Safety/blob/codex/safety-portfolio/docs/orion_o6_ko.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >변환 검증
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a
+              class="link"
+              href="https://github.com/tommy02622/Smart-Construction-Safety/blob/codex/safety-portfolio/docs/orion_parity.json"
+              target="_blank"
+              rel="noopener noreferrer"
+              >비교 원자료
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <a class="next" href="ecocache.html"
+        ><span>다음 프로젝트</span>EcoCache<svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+      ></a>
+    </main>
+    <footer class="wrap">
+      <a href="./"
+        ><span class="brand"
+          ><svg viewBox="0 0 34 24" aria-hidden="true">
+            <path fill="currentColor" d="M0 24 11 0h7L7 24zm10 0L21 0h7L17 24zm10 0 7-15 4 8-3 7z" /></svg
+          >tommy02622</span
+        ></a
+      ><span>인하대학교 인공지능공학과 · © 2026</span
+      ><a class="link" href="https://github.com/tommy02622" target="_blank" rel="noopener noreferrer"
+        >GitHub
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 19 19 5M6 5h13v13" /></svg></a
+      ><a href="#top" aria-label="맨 위로"
+        ><svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+      ></a>
+    </footer>
+  </body>
+</html>

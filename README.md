@@ -1,23 +1,24 @@
 # AI Project Portfolio
 
-인하대학교 인공지능공학과에서 RAG 검색 평가와 컴퓨터비전 모델 개발 프로젝트를 진행했습니다. 프로젝트별로 제가 맡은 구현, 검증 결과, 아직 검증하지 못한 범위를 정리했습니다.
+인하대학교 인공지능공학과에서 진행한 두 팀 프로젝트와 후속 모델 검증, 관련 학회 연구를 정리했습니다.
 
-[웹 포트폴리오](https://tommy02622.github.io/ai-project-portfolio/) · [포트폴리오 PDF](https://tommy02622.github.io/ai-project-portfolio/output/pdf/AI_Project_Portfolio_tommy02622.pdf)
+[포트폴리오 열기](https://tommy02622.github.io/ai-project-portfolio/) · [4쪽 PDF](output/pdf/AI_Project_Portfolio_tommy02622.pdf) · [논문 요약 PDF](output/pdf/CIASC-research.pdf)
 
-## EcoCache | 교내 공지 RAG와 시맨틱 캐시
+![AI Project Portfolio](assets/preview.jpg)
 
-- 교내 공지를 검색해 출처를 반환하고, 충분히 유사한 질문에는 저장된 답변을 재사용하는 팀 프로젝트입니다.
-- **담당:** 공지·QA 데이터 구성, Qdrant 검색과 캐시 경로 구현, 검색·캐시 조건 평가에 참여했습니다.
-- **검증:** 검색 조건 실험에서 정답 문서 ID가 있는 42문항의 Top-3 적중률은 90.48%였습니다. 별도 25문항 실험의 출처 정확도 24/25와는 측정 조건과 지표가 다릅니다.
-- [코드와 평가지표](https://github.com/tommy02622/EcoCache) · [RAG 구현 및 실행 안내](https://github.com/tommy02622/EcoCache/tree/feat/langchain-rag)
+| 사례 | 담당 작업과 근거 | 상세 자료 |
+|---|---|---|
+| [Industrial Safety Vision](https://tommy02622.github.io/ai-project-portfolio/safety.html) · 2025 최우수상 | 데이터 구축, YOLOv8 학습, PC 추론. 후속 실험에서 작업자 재현율 31.4% → 87.9%. Orion O6는 X2 시뮬레이션까지 확인 | [실험 코드](https://github.com/tommy02622/Smart-Construction-Safety/tree/codex/safety-portfolio) |
+| [EcoCache](https://tommy02622.github.io/ai-project-portfolio/ecocache.html) · 2026 우수상 | RAG 검색·평가, 시맨틱 캐시. 정답 문서가 있는 학사 질의 42건 중 38건에서 상위 3개에 정답 포함. 별도 중요도 분류 실험 F1 0.758 → 0.856 | [실험 코드](https://github.com/tommy02622/EcoCache/tree/codex/ecocache-portfolio) |
 
-## Smart Construction Safety | 건설 현장 위험 탐지
+## 연구
 
-- 공개 안전 데이터를 선별하고 YOLOv8을 학습해 PC에서 사진·영상의 위험 요소를 확인하는 팀 프로젝트입니다.
-- **담당:** 탐지 시나리오 설계, 데이터셋 구성, 학습, PC 추론 구현을 맡았습니다.
-- **검증 범위:** 저장소에는 PC 추론 예시와 학습 로그가 있습니다. 보드용 RKNN 변환 파일은 NPU 실시간 동작이나 전력 절감 검증 결과가 아닙니다.
-- [코드와 실행 제약](https://github.com/tommy02622/Smart-Construction-Safety) · [PC 추론 예시](https://github.com/tommy02622/Smart-Construction-Safety/blob/main/videos_output/output_hazard.mp4)
+[탄소 집약도 적응형 시맨틱 캐시 임계값 조정을 통한 RAG 파이프라인의 탄소 절감](https://tommy02622.github.io/ai-project-portfolio/research.html)
 
-## Additional Work
+제7회 한국 인공지능 학술대회 학부생 논문 경진대회 · 학회 발표 기준 제2저자 · 2026.09.16 게재 수락. 학사 문서 검색과 파라미터별 실험을 담당했습니다.
 
-[Kickboard Safety Detection](https://github.com/tommy02622/Kickboard) — 직접 촬영한 영상의 프레임 추출, 데이터 라벨링, 탐지 모델 학습. 실제 도로에서의 체계적 성능 검증은 후속 과제로 남겼습니다.
+## 사이트 구성
+
+정적 HTML, CSS, JavaScript로 구현했습니다. 저장소 루트에서 `python -m http.server 8000` 실행 후 `http://localhost:8000`에서 확인할 수 있습니다. 영상은 기존 저장소의 [생성형 영상 추론 예시](https://github.com/tommy02622/Smart-Construction-Safety/blob/codex/safety-portfolio/videos_output/output_danger_zone_fixed.mp4)를 웹 재생용으로 변환했습니다. 그래프는 프로젝트의 측정 결과를 사용합니다.
+
+글꼴은 [Geist](assets/geist-license.txt)와 [Noto Sans KR](assets/noto-license.txt)의 일부 글리프를 사용합니다. 추가 자료는 [Kickboard Safety Detection](https://github.com/tommy02622/Kickboard)에서 확인할 수 있습니다.

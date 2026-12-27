@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EcoCache · tommy02622</title>
+    <meta
+      name="description"
+      content="인하대학교 인공지능공학과 AI 개발 포트폴리오. EcoCache의 RAG 검색·답변 재사용, 건설 현장의 객체 탐지와 넘어짐 분류, 시맨틱 캐시 논문을 소개합니다."
+    />
+    <meta name="theme-color" content="#090a0c" />
+    <meta property="og:title" content="EcoCache · tommy02622" />
+    <meta
+      property="og:image"
+      content="https://tommy02622.github.io/ai-project-portfolio/assets/preview.jpg"
+    />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://tommy02622.github.io/ai-project-portfolio/ecocache.html" />
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#content">본문으로 이동</a>
+    <header>
+      <div class="wrap bar">
+        <a href="./" aria-label="포트폴리오 홈"
+          ><span class="brand"
+            ><svg viewBox="0 0 34 24" aria-hidden="true">
+              <path fill="currentColor" d="M0 24 11 0h7L7 24zm10 0L21 0h7L17 24zm10 0 7-15 4 8-3 7z" /></svg
+            >tommy02622</span
+          ></a
+        >
+        <nav id="nav" aria-label="포트폴리오">
+          <a href="./#projects">Projects</a><a href="./#research">Research</a><a href="./#awards">Awards</a>
+        </nav>
+        <div class="tools">
+          <a
+            href="https://github.com/tommy02622"
+            target="_blank"
+            rel="noopener"
+            aria-label="GitHub 프로필"
+            class="github"
+            ><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.15c-3.21.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.72-1.54-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.58.24 2.75.12 3.04.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .8Z"
+              /></svg></a
+          ><a class="pdf" href="output/pdf/AI_Project_Portfolio_tommy02622.pdf" download
+            >Portfolio PDF
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+          ></a>
+          <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="메뉴">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M2 7h20M2 17h20" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="content" class="wrap">
+      <a class="back" href="./#projects">← &nbsp; 프로젝트 목록</a>
+      <section class="lead">
+        <div>
+          <div class="eyebrow">02 &nbsp; / &nbsp; LLM SYSTEMS &nbsp; · &nbsp; 2026</div>
+          <h1>EcoCache<em>.</em></h1>
+          <p>
+            같은 질문에는 이전 답을 돌려주고, 잘못 답했을 때 비용이 큰 질문에는 더 엄격한 유사도 기준을
+            적용했습니다.
+          </p>
+          <div class="actions">
+            <a
+              class="btn"
+              href="https://github.com/tommy02622/EcoCache/tree/codex/ecocache-portfolio"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.15c-3.21.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.72-1.54-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.58.24 2.75.12 3.04.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .8Z"
+                />
+              </svg>
+              GitHub
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a
+              class="link"
+              href="https://github.com/tommy02622/EcoCache/blob/codex/ecocache-portfolio/docs/risk-model/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >평가 보고서
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure>
+          <img src="assets/cache.svg" alt="검색과 답변 저장 계층을 표현한 그래픽" />
+          <figcaption>시맨틱 캐시 · 질문의 의미를 비교해 생성한 답변을 재사용</figcaption>
+        </figure>
+      </section>
+      <section class="block">
+        <div>
+          <div class="eyebrow">01 / BUILD</div>
+          <h2>학사 공지 검색과 캐시</h2>
+          <p>2026 탄소중립 INNOVATION ACADEMY 6기 우수상 · 4인 팀 프로젝트</p>
+        </div>
+        <div class="bodycopy">
+          <h3>담당한 작업</h3>
+          <p>
+            인하대학교 공지와 질의응답 자료를 구성하고 Qdrant를 이용한 RAG 검색과 캐시 경로를 구현했습니다.
+            문서를 나누는 길이, 검색 개수와 기준 점수를 바꾸며 결과를 비교했습니다.
+          </p>
+          <div class="tags">
+            <span>Python</span><span>LangChain</span><span>Qdrant</span><span>BGE-M3</span>
+          </div>
+          <div class="split">
+            <figure>
+              <img src="assets/ecocache-chat.png" alt="교내 공지를 검색하는 EcoCache 학사 도우미 화면" />
+              <figcaption>팀 프로젝트의 학사 도우미 화면</figcaption>
+            </figure>
+            <div>
+              <h3>Top-3 적중률 90.48%</h3>
+              <p>
+                정답 문서 ID가 있는 42문항 중 38건에서 상위 세 문서 안에 정답이 있었습니다. 별도 25문항의
+                출처 정확도는 24/25였습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="block">
+        <div>
+          <div class="eyebrow">02 / ROUTING</div>
+          <h2>무엇을 재사용할까?</h2>
+          <p>
+            후속 실험에서는 여행사 고객 문의를 다뤘습니다. 요금, 환불, 예약 변경처럼 잘못된 안내에 금전적
+            손해가 따르는 질문을 중요 문의로 분류했습니다.
+          </p>
+        </div>
+        <div class="bodycopy">
+          <div class="pipeline">
+            <span>질문 임베딩</span
+            ><svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+            ><span>중요도 분류</span
+            ><svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+            ><span>유사도 비교</span>
+          </div>
+          <div class="fork">
+            <p><b>기준 충족</b>같은 회사의 이전 답변을 반환합니다.</p>
+            <p><b>기준 미달</b>자료 두 건을 검색해 Qwen2.5가 답변을 생성합니다.</p>
+          </div>
+          <h3>임베딩을 활용한 경량 분류기</h3>
+          <p>
+            과거 문의 266건으로 로지스틱 회귀를 학습했습니다. 이후 501건의 중요도를 판정할 때는 검색용
+            벡터를 그대로 사용해 추가 LLM 호출을 피했습니다.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>방식</th>
+                  <th>정밀도</th>
+                  <th>재현율</th>
+                  <th>F1</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>키워드</td>
+                  <td>88.7%</td>
+                  <td>66.2%</td>
+                  <td>0.758</td>
+                </tr>
+                <tr>
+                  <td>로지스틱 회귀</td>
+                  <td>91.2%</td>
+                  <td>80.6%</td>
+                  <td>0.856</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            AI가 붙인 중요도 라벨을 기준으로 평가했습니다. 중요 문의 284건 중 누락은 96건에서 55건으로
+            줄었습니다.
+          </p>
+        </div>
+      </section>
+      <section class="block">
+        <div>
+          <div class="eyebrow">03 / EVALUATION</div>
+          <h2>토큰을 얼마나 줄였을까?</h2>
+          <p>
+            8개사 문의 1,197건 중 마지막 501건에 대해 Qwen2.5 1.5B가 실제로 생성한 답변을 시간순으로
+            재생했습니다. 캐시 상태는 정책마다 독립적으로 갱신했습니다.
+          </p>
+        </div>
+        <div class="bodycopy">
+          <div class="switch" id="tokens">
+            <button aria-pressed="true">31개 사전 적재</button><button aria-pressed="false">빈 캐시</button>
+          </div>
+          <div aria-live="polite" class="chart" id="tokens-result">
+            <div class="token tokenhead">
+              <span>정책</span><span></span><span>토큰</span><span>적중</span><span>일치</span>
+            </div>
+            <div class="token">
+              <div>캐시 없음</div>
+              <div><i style="width: 100%"></i></div>
+              <strong>112,351</strong><span>0</span><span>53</span>
+            </div>
+            <div class="token">
+              <div>고정</div>
+              <div><i style="width: 84.00370268177409%"></i></div>
+              <strong>94,379</strong><span>83</span><span>76</span>
+            </div>
+            <div class="token">
+              <div>키워드</div>
+              <div><i style="width: 75.05852195352067%"></i></div>
+              <strong>84,329</strong><span>129</span><span>86</span>
+            </div>
+            <div class="token">
+              <div>ML 동적</div>
+              <div><i style="width: 77.27657074703384%"></i></div>
+              <strong>86,821</strong><span>117</span><span>80</span>
+            </div>
+          </div>
+          <p class="note">
+            고정 기준은 0.68, 동적 기준은 일반 0.59·중요 0.68입니다. 토큰은 생성 입출력 합계이며 사전 적재
+            비용을 제외했습니다. 일치는 상담원 답변과 수치·단위가 같은 건수입니다.
+          </p>
+          <h3 id="saving">고정 대비 ML 토큰 8.01% 절감</h3>
+          <p id="explain">
+            기존 상담 이력 188건에서 저장 조건을 만족한 31개로 시작했습니다. 이를 처음부터 생성해야 한다면
+            별도로 40,886토큰이 더 듭니다.
+          </p>
+          <p>
+            수치가 같아도 노선이나 적용 조건이 다를 수 있습니다. 전체 문장의 정확도를 유지하면서 토큰이
+            줄었다고 단정할 수 없습니다.
+          </p>
+        </div>
+      </section>
+      <section class="block">
+        <div>
+          <div class="eyebrow">04 / TRADE-OFF</div>
+          <h2>같은 적중 수에서 본 오류</h2>
+          <p>
+            사전 적재 상태에서 토큰 사용량이 가까운 고정 정책을 사후 비교했습니다. 두 방식 모두 29번 답변을
+            재사용했습니다.
+          </p>
+        </div>
+        <div class="bodycopy">
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>측정값</th>
+                  <th>고정 0.76</th>
+                  <th>ML 0.70 / 0.80</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>사용 토큰</td>
+                  <td>106,174</td>
+                  <td>106,296</td>
+                </tr>
+                <tr>
+                  <td>중요 문의 재사용</td>
+                  <td>27건</td>
+                  <td>17건</td>
+                </tr>
+                <tr>
+                  <td>중요 문의 수치 오류</td>
+                  <td>13건</td>
+                  <td>9건</td>
+                </tr>
+                <tr>
+                  <td>전체 수치 일치</td>
+                  <td>60건</td>
+                  <td>58건</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            동적 방식은 중요 문의에서 캐시를 덜 사용해 오류 건수를 줄였습니다. 대신 전체 수치 일치도 두 건
+            줄었습니다. 운영 전에는 예약별 정보와 약관 적용 조건을 추가로 확인해야 합니다.
+          </p>
+          <div class="actions">
+            <a
+              class="link"
+              href="https://github.com/tommy02622/EcoCache/blob/codex/ecocache-portfolio/docs/risk-model/results.json"
+              target="_blank"
+              rel="noopener noreferrer"
+              >전체 원자료
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a class="link" href="research.html"
+              >관련 논문
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <a class="next" href="safety.html"
+        ><span>다음 프로젝트</span>Industrial Safety Vision<svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+      ></a>
+    </main>
+    <footer class="wrap">
+      <a href="./"
+        ><span class="brand"
+          ><svg viewBox="0 0 34 24" aria-hidden="true">
+            <path fill="currentColor" d="M0 24 11 0h7L7 24zm10 0L21 0h7L17 24zm10 0 7-15 4 8-3 7z" /></svg
+          >tommy02622</span
+        ></a
+      ><span>인하대학교 인공지능공학과 · © 2026</span
+      ><a class="link" href="https://github.com/tommy02622" target="_blank" rel="noopener noreferrer"
+        >GitHub
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 19 19 5M6 5h13v13" /></svg></a
+      ><a href="#top" aria-label="맨 위로"
+        ><svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+      ></a>
+    </footer>
+  </body>
+</html>
